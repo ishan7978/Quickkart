@@ -46,7 +46,7 @@ export const RideMap: React.FC<RideMapProps> = ({
       [pickup.latitude, pickup.longitude],
       14
     );
-    L.tileLayer('https://{s}about:sanitized{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
       maxZoom: 19,
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
