@@ -1,0 +1,125 @@
+/* QuickKart design tokens: monochrome, Uber-style.
+ * Light = white surfaces, black actions. Dark = black surfaces, white actions.
+ * Follows the system theme; [data-theme="light"|"dark"] on :root overrides it.
+ * Old token names (electric-blue, cyan, gradients) are kept as aliases so every screen picks up the new look.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Core palette (light) */
+  --qk-primary: #000000;
+  --qk-on-primary: #ffffff;
+  --qk-primary-hover: #1f1f1f;
+  --qk-bg: #ffffff;
+  --qk-bg-elevated: #ffffff;
+  --qk-surface: #f6f6f6;
+  --qk-surface-muted: #f1f1f1;
+  --qk-border: #e2e2e2;
+  --qk-border-strong: #000000;
+  --qk-text-primary: #000000;
+  --qk-text-secondary: #4b4b4b;
+  --qk-text-muted: #6b6b6b;
+  --qk-ring: rgba(0, 0, 0, 0.14);
+  --qk-map-line: #111111;
+
+  /* Aliases for older component rules */
+  --qk-electric-blue: var(--qk-primary);
+  --qk-electric-blue-hover: var(--qk-primary-hover);
+  --qk-cyan: #8a8a8a;
+  --qk-cyan-soft: #a6a6a6;
+  --qk-gradient-primary: linear-gradient(var(--qk-primary), var(--qk-primary));
+  --qk-gradient-accent: linear-gradient(var(--qk-surface-muted), var(--qk-surface-muted));
+  --qk-bg-ambient: var(--qk-bg);
+  --qk-surface-glass: var(--qk-bg-elevated);
+  --qk-surface-glass-strong: var(--qk-bg-elevated);
+
+  /* Status colours stay functional (green / amber / red) */
+  --qk-success: #05944f;
+  --qk-success-bg: rgba(5, 148, 79, 0.1);
+  --qk-warning: #b25e00;
+  --qk-warning-bg: rgba(255, 192, 67, 0.2);
+  --qk-danger: #d1243b;
+  --qk-danger-bg: rgba(209, 36, 59, 0.08);
+  --qk-info: #333333;
+  --qk-info-bg: rgba(0, 0, 0, 0.06);
+
+  --qk-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --qk-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --qk-shadow-glow: none;
+
+  /* Typography */
+  --qk-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --qk-font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Radii */
+  --qk-radius-sm: 8px;
+  --qk-radius-md: 12px;
+  --qk-radius-lg: 16px;
+  --qk-radius-xl: 24px;
+  --qk-radius-pill: 999px;
+
+  --qk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --qk-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --qk-safe-top: env(safe-area-inset-top, 0px);
+  --qk-nav-height: 60px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --qk-primary: #ffffff;
+    --qk-on-primary: #000000;
+    --qk-primary-hover: #e6e6e6;
+    --qk-bg: #000000;
+    --qk-bg-elevated: #121212;
+    --qk-surface: #1b1b1b;
+    --qk-surface-muted: #1f1f1f;
+    --qk-border: #2c2c2c;
+    --qk-border-strong: #ffffff;
+    --qk-text-primary: #ffffff;
+    --qk-text-secondary: #c4c4c4;
+    --qk-text-muted: #9a9a9a;
+    --qk-ring: rgba(255, 255, 255, 0.22);
+    --qk-cyan: #7a7a7a;
+    --qk-cyan-soft: #5e5e5e;
+    --qk-success: #3ddc84;
+    --qk-success-bg: rgba(61, 220, 132, 0.14);
+    --qk-warning: #ffc043;
+    --qk-warning-bg: rgba(255, 192, 67, 0.14);
+    --qk-danger: #ff6b7d;
+    --qk-danger-bg: rgba(255, 107, 125, 0.14);
+    --qk-info: #e0e0e0;
+    --qk-info-bg: rgba(255, 255, 255, 0.08);
+    --qk-shadow-sm: none;
+    --qk-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --qk-primary: #ffffff;
+  --qk-on-primary: #000000;
+  --qk-primary-hover: #e6e6e6;
+  --qk-bg: #000000;
+  --qk-bg-elevated: #121212;
+  --qk-surface: #1b1b1b;
+  --qk-surface-muted: #1f1f1f;
+  --qk-border: #2c2c2c;
+  --qk-border-strong: #ffffff;
+  --qk-text-primary: #ffffff;
+  --qk-text-secondary: #c4c4c4;
+  --qk-text-muted: #9a9a9a;
+  --qk-ring: rgba(255, 255, 255, 0.22);
+  --qk-cyan: #7a7a7a;
+  --qk-cyan-soft: #5e5e5e;
+  --qk-success: #3ddc84;
+  --qk-success-bg: rgba(61, 220, 132, 0.14);
+  --qk-warning: #ffc043;
+  --qk-warning-bg: rgba(255, 192, 67, 0.14);
+  --qk-danger: #ff6b7d;
+  --qk-danger-bg: rgba(255, 107, 125, 0.14);
+  --qk-info: #e0e0e0;
+  --qk-info-bg: rgba(255, 255, 255, 0.08);
+  --qk-shadow-sm: none;
+  --qk-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+}

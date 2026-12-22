@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Builds
+dist/
+build/
+coverage/
+
+# Environment & secrets (NEVER commit!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Android build artifacts & signing keys (NEVER commit!)
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
+frontend/android/captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# generated at runtime (rotated API key, AI price cache)
+.data/
+*.bak

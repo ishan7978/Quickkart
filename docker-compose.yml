@@ -1,0 +1,51 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: quickkart-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: quickkart
+    volumes:
+      - quickkart_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: quickkart-backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      MONGODB_URI: mongodb://mongodb:27017
+      MONGODB_DB_NAME: quickkart
+      CORS_ORIGINS: http://localhost:5173,https://localhost,capacitor://localhost
+      JWT_SECRET: ${JWT_SECRET:-replace-with-at-least-32-character-random-secret-for-local-dev}
+      JWT_EXPIRES_IN: 7d
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      OLA_API_ENABLED: ${OLA_API_ENABLED:-false}
+      OLA_API_BASE_URL: ${OLA_API_BASE_URL:-}
+      OLA_APP_TOKEN: ${OLA_APP_TOKEN:-}
+      UBER_API_ENABLED: ${UBER_API_ENABLED:-false}
+      UBER_COMPARISON_POLICY_APPROVED: ${UBER_COMPARISON_POLICY_APPROVED:-false}
+      UBER_API_BASE_URL: ${UBER_API_BASE_URL:-}
+      UBER_SERVER_TOKEN: ${UBER_SERVER_TOKEN:-}
+      LLM_API_PROVIDER: ${LLM_API_PROVIDER:-disabled}
+      LLM_API_BASE_URL: ${LLM_API_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+
+volumes:
+  quickkart_mongo_data:
