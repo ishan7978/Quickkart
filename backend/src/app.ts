@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import express, { Express } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -15,6 +17,7 @@ export function createApp(): Express {
 
   app.use(
     helmet({
+      contentSecurityPolicy: false,
       crossOriginResourcePolicy: { policy: 'cross-origin' }
     })
   );
@@ -22,7 +25,6 @@ export function createApp(): Express {
   app.use(
     cors({
       origin(origin, callback) {
-        // Allow requests with no origin (e.g. curl, server-to-server, mobile native HTTP).
         if (!origin) {
           callback(null, true);
           return;
@@ -44,20 +46,27 @@ export function createApp(): Express {
   app.use(requestLogger);
   app.use(generalRateLimiter);
 
-  app.get('/', (_req, res) => {
-    res.status(200).json({
-      success: true,
-      service: env.APP_NAME,
-      message: 'QuickKart API is running. Use /api/v1/health for status.',
-      docs: {
-        health: `${env.API_PREFIX}/health`,
-        readiness: `${env.API_PREFIX}/health/ready`,
-        integrations: `${env.API_PREFIX}/health/integrations`
-      }
-    });
-  });
-
   app.use(env.API_PREFIX, apiRouter);
+
+  const publicDir = path.resolve(process.cwd(), 'public');
+  if (fs.existsSync(publicDir)) {
+    app.use(express.static(publicDir));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith(env.API_PREFIX)) {
+        next();
+        return;
+      }
+      res.sendFile(path.join(publicDir, 'index.html'));
+    });
+  } else {
+    app.get('/', (_req, res) => {
+      res.status(200).json({
+        success: true,
+        service: env.APP_NAME,
+        message: 'QuickKart API is running. Use /api/v1/health for status.'
+      });
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);
